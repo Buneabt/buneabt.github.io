@@ -4,53 +4,55 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GW-Sat | Bogdan Bunea</title>
+<meta name="claude:search" content="A project page for a student-built 3U CubeSat, with a dark hero render of the satellite in orbit, quick facts, mission patches, a project history timeline, current subsystem status, a launch roadmap and a radio communications table for amateur operators. CubeSat mission page, satellite project overview.">
 <meta name="description" content="GW-Sat: a student-built 3U CubeSat from George Washington University testing micro-cathode arc thrusters and flying an amateur-radio digipeater.">
-<link rel="icon" href="/assets/GWU_Satellite_iLB-xbuAW-ZnV7qkZNghq.png">
+<link rel="icon" href="../img/favicon.png">
 <meta property="og:title" content="GW-Sat | Bogdan Bunea">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Bogdan Bunea Portfolio">
-<meta property="og:image" content="/assets/GWU-Sat_(4)_lXZQ_x2alN_V5N57pYcql.png">
+<meta property="og:image" content="../img/gwsat-orbit.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
 <style>
-body{margin:0;background:#fafafa}
-a{color:#0b56c9}a:hover{color:#083f94}
-.card{background:#fff;border:1px solid #e6e6e6;border-radius:20px}
-.eyebrow{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#0b56c9}
-.h2{margin:0 0 12px;font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:#1d1d1f}
-.lead{margin:0;font-size:17px;line-height:1.6;color:#4a4a4f;max-width:760px}
-.tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
-.yr{font-size:13px;font-weight:700;color:#0b56c9;letter-spacing:.04em}
-.row{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid #ececec}
-@media (max-width:600px){.hero-text{padding:36px 24px!important}.hero-text h1{font-size:48px!important}.h2{font-size:30px}.row{flex-direction:column;gap:6px}.row>.yr{flex:none!important}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:-56px}
 </style>
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #1d1d1f; background: #fafafa">
 
-<a href="/" style="display: block; background: #000; color: #fff; text-align: center; text-decoration: none; font-size: 17px; padding: 10px 16px">Home</a>
-
-<div style="max-width: 1120px; margin: 0 auto; padding: 48px 24px 96px; display: flex; flex-direction: column; gap: 88px">
+<header class="site-header">
+<div class="in">
+<a class="brand" href="../index.html"><img src="../img/favicon.png" alt="">Bogdan Bunea</a>
+<nav class="nav" aria-label="Main">
+<a href="../index.html">Home</a>
+<a href="index.html" aria-current="page">GW-Sat</a>
+<a href="../gwuground/index.html">GW-Ground</a>
+<a href="../proteus/index.html">Proteus</a>
+</nav>
+</div>
+</header>
+<main class="wrap">
 
 <!-- HERO -->
-<section style="background: #111114; border-radius: 28px; overflow: hidden; display: flex; flex-wrap: wrap">
-<div class="hero-text" style="flex: 1 1 420px; padding: 56px 48px; display: flex; flex-direction: column; gap: 20px; justify-content: center">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #9cc0ff">George Washington University · 3U CubeSat</p>
-<h1 style="margin: 0; font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -.03em; color: #fff">GW-Sat</h1>
-<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #d4d4d8">A student-built satellite testing solid-fuel micro-cathode arc thrusters in orbit and flying a digipeater that any licensed radio amateur can use.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px">
-<span class="tag" style="background: #1f3b1f; color: #a6e3a1">In development</span>
-<span class="tag" style="background: #26262b; color: #e4e4e7">Target: CRS-37 · Aug 2027</span>
-<span class="tag" style="background: #26262b; color: #e4e4e7">Deploys from the ISS</span>
+<section class="hero">
+<div class="hero-text">
+<p class="kicker">George Washington University · 3U CubeSat</p>
+<h1>GW-Sat</h1>
+<p>A student-built satellite testing solid-fuel micro-cathode arc thrusters in orbit and flying a digipeater that any licensed radio amateur can use.</p>
+<div class="tags">
+<span class="tag dev">In development</span>
+<span class="tag dark">Target: CRS-37 · Aug 2027</span>
+<span class="tag dark">Deploys from the ISS</span>
 </div>
 </div>
-<div style="flex: 1 1 420px; min-height: 340px">
-<img src="/assets/GWU-Sat_(4)_lXZQ_x2alN_V5N57pYcql.png" alt="Render of GW-Sat in orbit above Earth" style="width: 100%; height: 100%; min-height: 340px; object-fit: cover; display: block">
+<div class="hero-media">
+<img src="../img/gwsat-orbit.jpg" alt="Render of GW-Sat in orbit above Earth">
 </div>
 </section>
 
 <!-- QUICK FACTS -->
-<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: -56px">
+<section class="facts" aria-label="Quick facts">
 <div class="card" style="padding: 18px 20px"><div style="font-size: 12px; color: #5c5c63; margin-bottom: 6px">Form factor</div><div style="font-size: 17px; font-weight: 600">3U CubeSat</div></div>
 <div class="card" style="padding: 18px 20px"><div style="font-size: 12px; color: #5c5c63; margin-bottom: 6px">Orbit</div><div style="font-size: 17px; font-weight: 600">~415 km · 51.6°</div></div>
 <div class="card" style="padding: 18px 20px"><div style="font-size: 12px; color: #5c5c63; margin-bottom: 6px">Deployment</div><div style="font-size: 17px; font-weight: 600">NanoRacks NRCSD</div></div>
@@ -72,7 +74,7 @@ a{color:#0b56c9}a:hover{color:#083f94}
 </div>
 </div>
 <div class="card" style="padding: 28px; display: flex; flex-direction: column; gap: 18px">
-<img src="/assets/GWU-Proposal-Patch-1b4e1kz-768x768_SWi9df7BzHonnkZXIk-7O.jpg" alt="Original GW-Sat mission patch" style="width: 100%; max-width: 300px; align-self: center; display: block; border-radius: 50%">
+<img src="../img/patch-original.jpg" alt="Original GW-Sat mission patch" style="width: 100%; max-width: 300px; align-self: center; display: block; border-radius: 50%">
 <div>
 <span class="tag" style="background: #f1f1f3; color: #3f3f46">Original · proposal era</span>
 <h3 style="margin: 10px 0 8px; font-size: 22px">The original patch</h3>
@@ -88,7 +90,7 @@ a{color:#0b56c9}a:hover{color:#083f94}
 <p class="eyebrow">History</p>
 <h2 class="h2">Where GW-Sat came from</h2>
 <p class="lead">GW-Sat started in the late 2010s, years before I arrived at GWU. This is a short version of that story, reconstructed from the original team's project archive.</p>
-<img src="/assets/cropped-uCAT_at_Ames_summer_2014-pd6vtv-e1470342561269_rTp-TWoKW6KX2Amaccd_i.jpg" alt="Micro-cathode arc thrusters on a test fixture" style="width: 100%; border-radius: 16px; margin-top: 28px; display: block">
+<img src="../img/ucat-thrusters.jpg" alt="Micro-cathode arc thrusters on a test fixture" style="width: 100%; border-radius: 16px; margin-top: 28px; display: block">
 <p style="margin: 8px 0 0; font-size: 13px; color: #5c5c63">Micro-cathode arc thrusters developed by GW's Micropropulsion and Nanotechnology Lab (MpNL)</p>
 </div>
 <div style="flex: 2 1 520px">
@@ -98,7 +100,7 @@ a{color:#0b56c9}a:hover{color:#083f94}
 <div class="row"><div class="yr" style="flex: 0 0 110px">2020</div><div><h3 style="margin: 0 0 6px; font-size: 18px">The road to the ISS</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4a4a4f">In August 2020 the team kicked off the ISS flight-safety process with NanoRacks and NASA Launch Services. The work covered the safety data package, the orbital debris assessment, battery testing and radio licensing.</p></div></div>
 <div class="row"><div class="yr" style="flex: 0 0 110px">Late 2021</div><div><h3 style="margin: 0 0 6px; font-size: 18px">The "CubeSat Remix"</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4a4a4f">A redesign moved the flight computer to a dsPIC33 on a Pumpkin motherboard. That is the same computer GW-Sat runs on today.</p></div></div>
 <div class="row"><div class="yr" style="flex: 0 0 110px">2022</div><div><h3 style="margin: 0 0 6px; font-size: 18px">Going quiet</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4a4a4f">Remote school during COVID made it hard to hand knowledge down, and most of the original team graduated. The archive's last edits are from spring 2022, and after that the project went dormant.</p></div></div>
-<div class="row" style="border-bottom: 1px solid #ececec"><div class="yr" style="flex: 0 0 110px">2023<br></div><div><h3 style="margin: 0 0 6px; font-size: 18px">The revival</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4a4a4f">Two other students and I picked GW-Sat back up. With a team of three, we kept the hardware we had and narrowed the mission to what we can build and fly.</p></div></div>
+<div class="row" style="border-bottom: 1px solid #ececec"><div class="yr" style="flex: 0 0 110px">2023</div><div><h3 style="margin: 0 0 6px; font-size: 18px">The revival</h3><p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4a4a4f">Two other students and I picked GW-Sat back up. With a team of three, we kept the hardware we had and narrowed the mission to what we can build and fly.</p></div></div>
 </div>
 </section>
 
@@ -119,7 +121,7 @@ a{color:#0b56c9}a:hover{color:#083f94}
 <div class="row" style="align-items: center"><span class="tag" style="background: #fff1d6; color: #8a5300; flex: 0 0 auto">In progress</span><div style="flex: 1"><b>Flight software</b> <span style="color: #4a4a4f">— integrating each component as it arrives.</span></div></div>
 <div class="row" style="align-items: center"><span class="tag" style="background: #fff1d6; color: #8a5300; flex: 0 0 auto">In progress</span><div style="flex: 1"><b>Thrusters</b> <span style="color: #4a4a4f">— in testing and manufacturing.</span></div></div>
 <div class="row" style="align-items: center"><span class="tag" style="background: #fff1d6; color: #8a5300; flex: 0 0 auto">In progress</span><div style="flex: 1"><b>Digipeater</b> <span style="color: #4a4a4f">— V2 PCB built. Testing it now to finalize the V3 flight board.</span></div></div>
-<div class="row" style="align-items: center"><span class="tag" style="background: #fff1d6; color: #8a5300; flex: 0 0 auto">In progress</span><div style="flex: 1"><b>Ground station</b> <span style="color: #4a4a4f">— in its final stages and approved for roof mounting. <a href="/gwuground">See GW-Ground →</a></span></div></div>
+<div class="row" style="align-items: center"><span class="tag" style="background: #fff1d6; color: #8a5300; flex: 0 0 auto">In progress</span><div style="flex: 1"><b>Ground station</b> <span style="color: #4a4a4f">— in its final stages and approved for roof mounting. <a href="../gwuground/index.html">See GW-Ground →</a></span></div></div>
 <div class="row" style="align-items: center"><span class="tag" style="background: #eeeef1; color: #3f3f46; flex: 0 0 auto">Pending</span><div style="flex: 1"><b>FCC license</b> <span style="color: #4a4a4f">— application being processed.</span></div></div>
 </div>
 </section>
@@ -159,9 +161,20 @@ a{color:#0b56c9}a:hover{color:#083f94}
 </div>
 </section>
 
-<img src="/assets/GWU_Satellite7_gTSo16mmnAw4aIJAkf6aT.png" alt="Render of the GW-Sat 3U CubeSat" style="width: 100%; border-radius: 24px; display: block">
+<img src="../img/gwsat-render.jpg" alt="Render of the GW-Sat 3U CubeSat" style="width: 100%; border-radius: 24px; display: block" loading="lazy">
 
+</main>
+
+<footer class="site-footer">
+<div class="in">
+<span>© 2026 Bogdan Bunea</span>
+<div class="links">
+<a href="../index.html">Home</a>
+<a href="../gwuground/index.html">GW-Ground</a>
+<a href="mailto:buneabt@gwu.edu">buneabt@gwu.edu</a>
+<a href="https://github.com/Buneabt">GitHub</a>
 </div>
 </div>
+</footer>
 </body>
 </html>

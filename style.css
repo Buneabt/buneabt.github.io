@@ -1,0 +1,105 @@
+/*
+  VOICE   Calm, technical, first-person. An engineer's portfolio, not a sales page.
+  IDEA    A mission binder: dark "flight" panels for the headline of each project,
+          white spec cards for the details.
+  PICTURE Real photos and renders from the projects themselves.
+  COLOUR  Off-white ground, near-black panels, one blue accent (#0b56c9).
+  TYPE    Inter throughout. Four sizes: 64 / 36 / 17 / 13.
+*/
+
+:root{
+  color-scheme:light;
+  --bg:#fafafa;
+  --ink:#1d1d1f;
+  --muted:#4a4a4f;
+  --faint:#5c5c63;
+  --line:#e6e6e6;
+  --line-soft:#ececec;
+  --card:#fff;
+  --panel:#111114;
+  --panel-2:#26262b;
+  --panel-ink:#d4d4d8;
+  --accent:#0b56c9;
+  --accent-dark:#083f94;
+  --accent-on-dark:#9cc0ff;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+a:hover{color:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Site header ---------- */
+.site-header{position:sticky;top:0;z-index:10;background:rgba(250,250,250,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line-soft)}
+.site-header .in{max-width:var(--wrap);margin:0 auto;padding:0 24px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.brand:hover{color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;gap:2px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:10px;font-size:15px;font-weight:500;color:var(--muted);text-decoration:none}
+.nav a:hover{background:#efeff1;color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);background:#e9e9ec}
+
+/* ---------- Layout ---------- */
+.wrap{max-width:var(--wrap);margin:0 auto;padding:48px 24px 96px;display:flex;flex-direction:column;gap:88px}
+
+/* ---------- Shared pieces ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px}
+.eyebrow{margin:0 0 8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.h2{margin:0 0 12px;font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.lead{margin:0;font-size:17px;line-height:1.6;color:var(--muted);max-width:760px}
+.prose p{margin:0 0 16px;font-size:16px;line-height:1.65;color:var(--muted)}
+.prose p:last-child{margin-bottom:0}
+.prose ol{margin:0 0 16px;padding-left:22px;color:var(--muted);line-height:1.65}
+.prose li{margin-bottom:6px}
+.tag{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.tag.dev{background:#1f3b1f;color:#a6e3a1}
+.tag.dark{background:var(--panel-2);color:#e4e4e7}
+.tag.live{background:#e3f5e1;color:#1d6b1d}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.yr{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.row{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line-soft)}
+
+/* Dark hero panel used at the top of every page */
+.hero{background:var(--panel);border-radius:28px;overflow:hidden;display:flex;flex-wrap:wrap}
+.hero-text{flex:1 1 420px;padding:56px 48px;display:flex;flex-direction:column;gap:20px;justify-content:center}
+.hero-text .kicker{margin:0;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-on-dark)}
+.hero-text h1{margin:0;font-size:64px;line-height:1;font-weight:700;letter-spacing:-.03em;color:#fff;text-wrap:balance}
+.hero-text p{margin:0;font-size:19px;line-height:1.55;color:var(--panel-ink)}
+.hero-media{flex:1 1 420px;min-height:340px;position:relative}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Figure with caption */
+figure{margin:0}
+figure img{width:100%;border-radius:16px;border:1px solid var(--line);background:#fff}
+figcaption{margin-top:10px;font-size:14px;color:var(--faint);line-height:1.5}
+
+/* Two-column text + figure split */
+.split{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.split>.text{flex:1 1 380px}
+.split>.media{flex:1 1 420px;display:flex;flex-direction:column;gap:32px}
+
+/* ---------- Footer ---------- */
+.site-footer{border-top:1px solid var(--line-soft)}
+.site-footer .in{max-width:var(--wrap);margin:0 auto;padding:32px 24px 48px;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;font-size:14px;color:var(--faint)}
+.site-footer .links{display:flex;flex-wrap:wrap;gap:8px 20px}
+.site-footer a{color:var(--muted);text-decoration:none}
+.site-footer a:hover{color:var(--ink);text-decoration:underline}
+
+@media (max-width:600px){
+  .wrap{padding:32px 16px 72px;gap:64px}
+  .hero{border-radius:22px}
+  .hero-text{padding:36px 24px}
+  .hero-text h1{font-size:46px}
+  .hero-text p{font-size:17px}
+  .hero-media{min-height:240px}
+  .h2{font-size:30px}
+  .row{flex-direction:column;gap:6px}
+  .row>.yr{flex:none!important}
+  .site-header .in{padding:8px 16px}
+  .nav a{padding:0 10px;font-size:14px}
+}

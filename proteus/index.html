@@ -1,13 +1,116 @@
-<!DOCTYPE html><html lang="en" data-ws-project="8fa92c78-867e-434c-aba7-de6b9a9edf6d" data-ws-version="1787" data-ws-last-published="2026-11-30T23:09:49.341Z"><head><link rel="stylesheet" type="text/css" href="/assets/static/app_generated_index-6937cd5a.jETPos-5.css"><meta charSet="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><link rel="icon" href="/assets/GWU_Satellite_iLB-xbuAW-ZnV7qkZNghq.png"/><meta property="og:url" content="https://url/proteus"/><meta property="og:title" content="Untitled"/><meta property="og:type" content="website"/><meta property="og:site_name" content="Bogdan Bunea Portfolio"/><meta name="robots" content="noindex, nofollow"/><meta property="twitter:card" content="summary_large_image"/><title>Untitled</title><script type="application/ld+json">{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "name": "Bogdan Bunea Portfolio"
-}</script></head><body class="w-element c863ib0 cqs0d5h c9ia849 c7nu1vw c1enkfna c1tif9p3"><div class="w-element"><a class="w-element c863ib0 c1jebl5l cgmb64m c7ljnp5 cnpecfq cr3339l c1u21a1z" href="/">Home</a></div><div class="w-element c1pz1o1n"><div class="w-element c1vyjej4 cas45oq chb31ly c1hpj6a7 ciu0mnr cwcmw8y c10e2vss"><div class="w-box c1pz1o1n c1ykb922 c1vyjej4 c1kt1fsu c12xke6a chb31ly c1dzua9o cjttqh0 c1fu3rjz c17d6kk2 c1cx5k5f c1sfuasr cqx2say c1jz80a3 c1fnx1sz c1y64edw c155mt7o c1tjls5k c1mkvfhk c7eyijz"><div class="w-box c1inuj3g cqx2say c1jz80a3 c1yhf8l4 c1nckt3g ciksn3i c1vyjej4 c1kt1fsu c1jqlqh0 c41ged7 cas45oq c1osh9b5 c8eanx5 cfn8k2k c1nm525m cbhlnmk cwlrc9s"><h1 class="w-element c9ia849 cfn8k2k c10ovjow c51piig c13v1604 c5y6nqd c863ib0 c1t8wo2n chb31ly cr1h9e2 c1cx5k5f cd3ep7y">Proteus</h1><p class="w-paragraph cbq63cf cgmb64m c13v1604 c51piig c1tio4l6 c144lot0 cfn8k2k c1nm525m cqs0d5h c17w28al c1j0p7si c1wp1spm c19au1rw c1cohq8p c19wi915 c13n5ps0 cmszrc2 c1mhairp c1aduj8x">Working with GW-Ground and GW-Sat I&#x27;ve taken a liking to RF systems and the &quot;cool&quot; factor of being able to communicate with other people, across vast distances, through means we can&#x27;t see with the naked eye. 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proteus | Bogdan Bunea</title>
+<meta name="claude:search" content="A project page for an antenna design that can switch between omnidirectional and directional radiation patterns using beam forming. It has a dark hero with a notebook sketch, the motivation for the design, and a learning log for antenna simulation software with a dipole radiation pattern figure. Antenna design, RF engineering, CubeSat communications.">
+<meta name="description" content="Proteus: a quadrifilar helix antenna with four feed points for beam forming, giving CubeSat teams omnidirectional and directional radiation patterns from one antenna.">
+<link rel="icon" href="../img/favicon.png">
+<meta property="og:title" content="Proteus | Bogdan Bunea">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../img/proteus-sketch.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.hero-media.sketch img{object-position:50% 15%}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:24px}
+.mode{background:var(--panel);color:#fff;border-radius:20px;padding:24px}
+.mode .n{font-size:13px;color:var(--accent-on-dark);font-weight:600;margin-bottom:10px}
+.mode h3{margin:0 0 8px;font-size:19px}
+.mode p{margin:0;font-size:15px;line-height:1.55;color:#c8c8ce}
+.log .row{align-items:flex-start}
+.log h3{margin:0 0 6px;font-size:18px}
+.log p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+</style>
+</head>
+<body>
 
-In the past few years I&#x27;ve started researching more into this field taking ECE classes (Signals &amp; Transforms and Applied Electromagnetics) while also getting my amateur radio license with the FCC (KQ4NPQ). 
+<header class="site-header">
+<div class="in">
+<a class="brand" href="../index.html"><img src="../img/favicon.png" alt="">Bogdan Bunea</a>
+<nav class="nav" aria-label="Main">
+<a href="../index.html">Home</a>
+<a href="../gwusat/index.html">GW-Sat</a>
+<a href="../gwuground/index.html">GW-Ground</a>
+<a href="index.html" aria-current="page">Proteus</a>
+</nav>
+</div>
+</header>
 
-Working on GW-Sat I realized having a proper amount of margin in your link budget is what a good comm system should strive for but most CubeSats utilize a fixed radiation pattern system. Proteus will give teams a single antenna that can accomplish omni-directional and directional radiation patterns. Current idea it to utilize a QHA with a four feed unit for beam forming capabilities. 
+<main class="wrap">
 
-This page will also go through my journey of learning Simcenter FEKO, an important tool that will help validate the antenna through-out its entire design process.</p></div><div class="w-box c1inuj3g cqx2say c1jz80a3 c1yhf8l4 c1nckt3g ciksn3i c863ib0 c1kt1fsu cg1kwfu c1ef4es7 cbhlnmk cwlrc9s"><h1 class="w-element c9ia849 cfn8k2k c10ovjow c51piig c13v1604 c5y6nqd c1vyjej4 cas45oq c1awt2yw cr1h9e2 c1cx5k5f cd3ep7y">Learning FEKO</h1><p class="w-paragraph cbq63cf cgmb64m c13v1604 c1uwllll c1tio4l6 c144lot0 cfn8k2k c1nm525m cqs0d5h c17w28al c1j0p7si c1wp1spm c19au1rw c1cohq8p chrardy c19wi915 c13n5ps0 cmszrc2 c1mhairp c1aduj8x">Installing FEKO I&#x27;ve figured the best thing to do is to go through the example guide constructing and simulating different antennas. To the right you can see the first example from the guide, a simple Dipole antenna w/ its radiation pattern. 
+<!-- HERO -->
+<section class="hero">
+<div class="hero-text">
+<p class="kicker">An everything antenna</p>
+<h1>Proteus</h1>
+<p>A quadrifilar helix antenna (QHA) with four feed points for beam forming, so one antenna can give a CubeSat both omnidirectional and directional radiation patterns.</p>
+<div class="tags">
+<span class="tag dev">In development</span>
+<span class="tag dark">Simcenter FEKO</span>
+<span class="tag dark">KQ4NPQ</span>
+</div>
+</div>
+<div class="hero-media sketch">
+<img src="../img/proteus-sketch.jpg" alt="Notebook page sketching the Proteus antenna: stowed and deployed states, transceiver, beam-forming feed network, benefits and to-do list">
+</div>
+</section>
 
-The next thing I wanted to create is a radiation pattern for the Arrow II 440-7, a 7 element yagi antenna for the 70 cm band. Notoriously they do not publish Radiation pattern figures but we do have the build specs! Therefore we can create the antenna used in the first few versions of the ground station. (WIP)</p></div></div><div class="w-box c1vyjej4 cwcmw8y c10e2vss cbi9v8h c1fhmq56 cef4656 c1ocq3aj c12xke6a c1awt2yw c1pz1o1n cfn8k2k c1nm525m cnu6pd9 cmbqghp cmxvgrt cw3b7bc c117vrdh cjqe4wz c19pljyg c33v7jp c17q5uv9 c1qnw43s c1gw9iwf c1btptgv copucx8"><img class="w-image c1vyjej4 c131h3s0 c1srjwaz cfo82vc c1b7q2ca c1mnhmui c12xke6a c1awt2yw c1cx5k5f c10e2vss ciye2kg c14mctuh c15ghiy9 cg2kgd7 c988rig" alt="" width="960" height="1280" sizes="100vw" srcSet="/assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 16w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 32w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 48w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 64w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 96w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 128w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 256w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 384w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 640w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 750w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 828w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 1080w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 1200w, /assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png 1920w" src="/assets/IMG_7591_Large_W3JgHtTTiPwq0QAfdDGml.png" decoding="async" loading="lazy"/><textarea class="w-element c1vyjej4 cr3339l c85z5pv c1arny9w c1eztivz cj36w3z c14a8fha caz9k3q c1nm525m c13g2f6a cstrdz9 c1mmbnnb cas45oq chb31ly">Scribble of Proteus - A QHA w/ four feed points (Add image)</textarea><img class="w-image c1vyjej4 c131h3s0 c1srjwaz cfo82vc c1b7q2ca c1mnhmui c12xke6a c1awt2yw c14mctuh c15ghiy9 cg2kgd7 c988rig" alt="" width="900" height="889" sizes="100vw" srcSet="/assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 16w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 32w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 48w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 64w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 96w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 128w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 256w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 384w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 640w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 750w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 828w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 1080w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 1200w, /assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png 1920w" src="/assets/farfield1_Hg4jtwcZ_hnZpFdibMZT7.png" decoding="async" loading="lazy"/><textarea class="w-element c863ib0 cr3339l c85z5pv c1arny9w c1eztivz cj36w3z c14a8fha caz9k3q c1nm525m c13g2f6a cstrdz9 c1mmbnnb cas45oq chb31ly cwcmw8y c10e2vss">First Example on SimCenter FEKO - Radiation Pattern of a Dipole </textarea></div></div></div><script id="vike_pageContext" type="application/json">{"pageId":"\/pages\/proteus","routeParams":{},"data":{"url":"https:\/\/url\/proteus","system":{"params":{},"search":{},"origin":"https:\/\/url","pathname":"\/proteus"},"resources":{},"pageMeta":{"title":"Untitled","description":"","excludePageFromSearch":true,"language":"","socialImageAssetName":"!undefined","socialImageUrl":"","status":"!undefined","redirect":"","content":"","custom":[]}}}</script><script id="vike_globalContext" type="application/json">{}</script><script src="/assets/entries/entry-server-routing.BozVN3ly.js" type="module" async></script><link rel="modulepreload" href="/assets/entries/pages_proteus.Bf-uu5l6.js" as="script" type="text/javascript"><link rel="modulepreload" href="/assets/chunks/chunk-Vp_414kJ.js" as="script" type="text/javascript"></body></html>
+<!-- WHY -->
+<section class="split">
+<div class="text">
+<p class="eyebrow">Why build it</p>
+<h2 class="h2">Margin in the link budget</h2>
+<div class="prose">
+<p>Working with GW-Ground and GW-Sat, I've taken a liking to RF systems and the "cool" factor of being able to communicate with other people across vast distances, through means we can't see with the naked eye.</p>
+<p>Over the past few years I've been researching more in this field, taking ECE classes (Signals &amp; Transforms and Applied Electromagnetics) and getting my amateur radio license from the FCC (KQ4NPQ).</p>
+<p>Working on GW-Sat, I realized that a good comm system should strive for a proper amount of margin in its link budget, yet most CubeSats use an antenna with a fixed radiation pattern. Proteus will give teams a single antenna that can produce both omnidirectional and directional radiation patterns. The current idea is to use a QHA with a four-feed unit for beam forming.</p>
+<p>This page also follows my journey learning Simcenter FEKO, an important tool that will help validate the antenna throughout its design process.</p>
+</div>
+</div>
+<div class="media">
+<div class="modes" style="margin-top:0">
+<div class="mode"><div class="n">Pattern 1</div><h3>Omnidirectional</h3><p>Radiates in every direction.</p></div>
+<div class="mode"><div class="n">Pattern 2</div><h3>Directional</h3><p>Focuses the beam for more gain in one direction.</p></div>
+</div>
+<p style="margin:0;font-size:14px;color:var(--faint)">The sketch at the top of the page is the first notebook draft of Proteus: a QHA with four feed points.</p>
+</div>
+</section>
+
+<!-- FEKO -->
+<section class="split">
+<div class="text">
+<p class="eyebrow">Learning log</p>
+<h2 class="h2">Learning FEKO</h2>
+<div class="log">
+<div class="row"><div class="yr" style="flex:0 0 90px">Step 1</div><div><h3>Work through the examples</h3><p>After installing FEKO, I figured the best place to start was the example guide, building and simulating different antennas. The first example is a simple dipole antenna and its radiation pattern.</p></div></div>
+<div class="row" style="border-bottom:1px solid var(--line-soft)"><div class="yr" style="flex:0 0 90px">Step 2 · WIP</div><div><h3>Model the Arrow II 440-7</h3><p>Next, I want a radiation pattern for the Arrow II 440-7, a 7-element Yagi for the 70 cm band. Arrow doesn't publish radiation pattern figures, but the build specs are available, so I can model the antenna used in the first few versions of the ground station.</p></div></div>
+</div>
+</div>
+<div class="media">
+<figure>
+<img src="../img/feko-dipole.png" alt="3D radiation pattern of a dipole antenna: a doughnut shape colored red to blue around a vertical axis" loading="lazy">
+<figcaption>First example in Simcenter FEKO: the radiation pattern of a dipole</figcaption>
+</figure>
+</div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+<div class="in">
+<span>© 2026 Bogdan Bunea</span>
+<div class="links">
+<a href="../index.html">Home</a>
+<a href="../gwuground/index.html">GW-Ground</a>
+<a href="mailto:buneabt@gwu.edu">buneabt@gwu.edu</a>
+<a href="https://github.com/Buneabt">GitHub</a>
+</div>
+</div>
+</footer>
+
+</body>
+</html>
