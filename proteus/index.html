@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proteus | Bogdan Bunea</title>
-<meta name="claude:search" content="A project page for an antenna design that can switch between omnidirectional and directional radiation patterns using beam forming. It has a dark hero with a notebook sketch, the motivation for the design, and a learning log for antenna simulation software with a dipole radiation pattern figure. Antenna design, RF engineering, CubeSat communications.">
+<meta name="claude:search" content="A project page for an antenna design that can switch between omnidirectional and directional radiation patterns using beam forming. It has a dark hero with a notebook sketch, the motivation for the design, and a learning log for antenna simulation software with a dipole radiation pattern and Yagi current and far field figures. Antenna design, RF engineering, CubeSat communications.">
 <meta name="description" content="Proteus: a quadrifilar helix antenna with four feed points for beam forming, giving CubeSat teams omnidirectional and directional radiation patterns from one antenna.">
 <link rel="icon" href="../img/favicon.png">
 <meta property="og:title" content="Proteus | Bogdan Bunea">
@@ -24,6 +24,10 @@
 .log .row{align-items:flex-start}
 .log h3{margin:0 0 6px;font-size:18px}
 .log p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
+.log p+p{margin-top:12px}
+.after-figs{margin-top:-48px}
+.after-figs p{max-width:760px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:start;margin-top:-48px}
 </style>
 </head>
 <body>
@@ -82,7 +86,9 @@
 <h2 class="h2">Learning FEKO</h2>
 <div class="log">
 <div class="row"><div class="yr" style="flex:0 0 90px">Step 1</div><div><h3>Work through the examples</h3><p>After installing FEKO, I figured the best place to start was the example guide, building and simulating different antennas. The first example is a simple dipole antenna and its radiation pattern.</p></div></div>
-<div class="row" style="border-bottom:1px solid var(--line-soft)"><div class="yr" style="flex:0 0 90px">Step 2 · WIP</div><div><h3>Model the Arrow II 440-7</h3><p>Next, I want a radiation pattern for the Arrow II 440-7, a 7-element Yagi for the 70 cm band. Arrow doesn't publish radiation pattern figures, but the build specs are available, so I can model the antenna used in the first few versions of the ground station.</p></div></div>
+<div class="row" style="border-bottom:1px solid var(--line-soft)"><div class="yr" style="flex:0 0 90px">Step 2</div><div><h3>Model the Arrow II 440-7</h3><p>Next, I want a radiation pattern for the Arrow II 440-7, a 7-element Yagi for the 70 cm band. Arrow doesn't publish radiation pattern figures, but the build specs are available, so I can model the antenna used in the first few versions of the ground station.</p>
+<p>Struggling through poor schematics, unit conversion issues, and the growing pains of learning FEKO, I've finally been able to model the Arrow 440-7 antenna. In the two images below, you can see a current propagation visual that confirms the passive elements are contributing to directing the electric field. This is further confirmed by the far field chart.</p>
+<p>While doing this side project, I also explored creating a log-periodic antenna by modeling networks, and explored script recording and writing inside of FEKO.</p></div></div>
 </div>
 </div>
 <div class="media">
@@ -91,6 +97,23 @@
 <figcaption>First example in Simcenter FEKO: the radiation pattern of a dipole</figcaption>
 </figure>
 </div>
+</section>
+
+<!-- YAGI RESULTS -->
+<section class="figs" aria-label="Arrow II 440-7 simulation results">
+<figure>
+<img src="../img/feko-yagi-current.png" alt="FEKO model of a 7-element Yagi colored by current: strongest, in red, at the feed of the driven element, with weaker green currents along the six passive elements" loading="lazy">
+<figcaption>Current along each element of the Arrow II 440-7 model</figcaption>
+</figure>
+<figure>
+<img src="../img/feko-yagi-farfield.png" alt="Polar far field chart of total gain at 430 MHz: one large lobe pointing toward 270 degrees and a small back lobe toward 90 degrees" loading="lazy">
+<figcaption>Far field total gain of the same model at 430 MHz</figcaption>
+</figure>
+</section>
+
+<!-- STEP 3 -->
+<section class="log after-figs">
+<div class="row" style="border-bottom:1px solid var(--line-soft)"><div class="yr" style="flex:0 0 90px">Step 3</div><div><h3>Helical Antenna Example</h3><p>Given the whole idea of Proteus revolves around a helical antenna, it may be best to do the helical example provided by FEKO. With the basic workflows learned, it's now time to start working on the main idea.</p></div></div>
 </section>
 
 </main>
