@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proteus | Bogdan Bunea</title>
-<meta name="claude:search" content="A project page for an antenna design that can switch between omnidirectional and directional radiation patterns using beam forming. It has a dark hero with a notebook sketch, the motivation for the design, and a learning log for antenna simulation software with a dipole radiation pattern and Yagi current and far field figures. Antenna design, RF engineering, CubeSat communications.">
+<meta name="claude:search" content="A project page for an antenna design that can switch between omnidirectional and directional radiation patterns using beam forming. It has a dark hero with a notebook sketch, the motivation for the design, and development logs on learning antenna simulation software, with dipole, Yagi and helical antenna results. Antenna design, RF engineering, CubeSat communications.">
 <meta name="description" content="Proteus: a quadrifilar helix antenna with four feed points for beam forming, giving CubeSat teams omnidirectional and directional radiation patterns from one antenna.">
 <link rel="icon" href="../img/favicon.png">
 <meta property="og:title" content="Proteus | Bogdan Bunea">
@@ -21,13 +21,27 @@
 .mode .n{font-size:13px;color:var(--accent-on-dark);font-weight:600;margin-bottom:10px}
 .mode h3{margin:0 0 8px;font-size:19px}
 .mode p{margin:0;font-size:15px;line-height:1.55;color:#c8c8ce}
-.log .row{align-items:flex-start}
-.log h3{margin:0 0 6px;font-size:18px}
-.log p{margin:0;font-size:15px;line-height:1.6;color:var(--muted)}
-.log p+p{margin-top:12px}
-.after-figs{margin-top:-48px}
-.after-figs p{max-width:760px}
-.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:start;margin-top:-48px}
+.devlog summary{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:24px 32px;cursor:pointer;list-style:none;border-radius:20px}
+.devlog summary::-webkit-details-marker{display:none}
+.devlog summary h3{margin:0;font-size:24px;line-height:1.2;letter-spacing:-.01em;flex:1 1 auto}
+.devlog summary:hover .toggle{background:#e9e9ec}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:#f1f1f3;font-size:14px;font-weight:600;color:var(--muted)}
+.toggle::before{content:"Show steps"}
+.toggle::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.devlog[open] .toggle::before{content:"Hide steps"}
+.devlog[open] .toggle::after{transform:translateY(2px) rotate(225deg)}
+.step{margin:0 32px;padding:36px 0;border-top:1px solid var(--line)}
+.step h4{margin:4px 0 10px;font-size:19px;line-height:1.3}
+.step p{margin:0;max-width:760px;font-size:16px;line-height:1.65;color:var(--muted)}
+.step p+p{margin-top:12px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;align-items:start;margin-top:32px}
+@media (max-width:600px){
+  .devlog summary{padding:20px}
+  .devlog summary .yr{flex:1 0 100%}
+  .step{margin:0 20px;padding:28px 0}
+  .step .split,.step.split{gap:28px}
+  .step .split>*,.step.split>*{flex-basis:100%}
+}
 </style>
 </head>
 <body>
@@ -79,17 +93,23 @@
 </div>
 </section>
 
-<!-- FEKO -->
-<section class="split">
+<!-- DEVELOPMENT LOGS -->
+<section aria-labelledby="logs-title">
+<h2 class="h2" id="logs-title">Development logs</h2>
+
+<!-- Dev Log 1: remove "open" to have it start hidden -->
+<details class="devlog card" id="dev-log-1" open>
+<summary>
+<span class="yr">Dev Log 1</span>
+<h3>Learning FEKO</h3>
+<span class="toggle" aria-hidden="true"></span>
+</summary>
+
+<div class="step split">
 <div class="text">
-<p class="eyebrow">Learning log</p>
-<h2 class="h2">Learning FEKO</h2>
-<div class="log">
-<div class="row"><div class="yr" style="flex:0 0 90px">Step 1</div><div><h3>Work through the examples</h3><p>After installing FEKO, I figured the best place to start was the example guide, building and simulating different antennas. The first example is a simple dipole antenna and its radiation pattern.</p></div></div>
-<div class="row" style="border-bottom:1px solid var(--line-soft)"><div class="yr" style="flex:0 0 90px">Step 2</div><div><h3>Model the Arrow II 440-7</h3><p>Next, I want a radiation pattern for the Arrow II 440-7, a 7-element Yagi for the 70 cm band. Arrow doesn't publish radiation pattern figures, but the build specs are available, so I can model the antenna used in the first few versions of the ground station.</p>
-<p>Struggling through poor schematics, unit conversion issues, and the growing pains of learning FEKO, I've finally been able to model the Arrow 440-7 antenna. In the two images below, you can see a current propagation visual that confirms the passive elements are contributing to directing the electric field. This is further confirmed by the far field chart.</p>
-<p>While doing this side project, I also explored creating a log-periodic antenna by modeling networks, and explored script recording and writing inside of FEKO.</p></div></div>
-</div>
+<div class="yr">Step 1</div>
+<h4>Work through the examples</h4>
+<p>After installing FEKO, I figured the best place to start was the example guide, building and simulating different antennas. The first example is a simple dipole antenna and its radiation pattern.</p>
 </div>
 <div class="media">
 <figure>
@@ -97,10 +117,15 @@
 <figcaption>First example in Simcenter FEKO: the radiation pattern of a dipole</figcaption>
 </figure>
 </div>
-</section>
+</div>
 
-<!-- YAGI RESULTS -->
-<section class="figs" aria-label="Arrow II 440-7 simulation results">
+<div class="step">
+<div class="yr">Step 2</div>
+<h4>Model the Arrow II 440-7</h4>
+<p>Next, I want a radiation pattern for the Arrow II 440-7, a 7-element Yagi for the 70 cm band. Arrow doesn't publish radiation pattern figures, but the build specs are available, so I can model the antenna used in the first few versions of the ground station.</p>
+<p>Struggling through poor schematics, unit conversion issues, and the growing pains of learning FEKO, I've finally been able to model the Arrow 440-7 antenna. In the two images below, you can see a current propagation visual that confirms the passive elements are contributing to directing the electric field. This is further confirmed by the far field chart.</p>
+<p>While doing this side project, I also explored creating a log-periodic antenna by modeling networks, and explored script recording and writing inside of FEKO.</p>
+<div class="figs">
 <figure>
 <img src="../img/feko-yagi-current.png" alt="FEKO model of a 7-element Yagi colored by current: strongest, in red, at the feed of the driven element, with weaker green currents along the six passive elements" loading="lazy">
 <figcaption>Current along each element of the Arrow II 440-7 model</figcaption>
@@ -109,11 +134,38 @@
 <img src="../img/feko-yagi-farfield.png" alt="Polar far field chart of total gain at 430 MHz: one large lobe pointing toward 270 degrees and a small back lobe toward 90 degrees" loading="lazy">
 <figcaption>Far field total gain of the same model at 430 MHz</figcaption>
 </figure>
-</section>
+</div>
+</div>
 
-<!-- STEP 3 -->
-<section class="log after-figs">
-<div class="row" style="border-bottom:1px solid var(--line-soft)"><div class="yr" style="flex:0 0 90px">Step 3</div><div><h3>Helical Antenna Example</h3><p>Given the whole idea of Proteus revolves around a helical antenna, it may be best to do the helical example provided by FEKO. With the basic workflows learned, it's now time to start working on the main idea.</p></div></div>
+<div class="step">
+<div class="split">
+<div class="text">
+<div class="yr">Step 3</div>
+<h4>Helical Antenna Example</h4>
+<p>Given the whole idea of Proteus revolves around a helical antenna, it may be best to do the helical example provided by FEKO. With the basic workflows learned, it's now time to start working on the main idea. Creating a 10-turn helical antenna operating in the 70 cm band runs into some issues regarding impedance matching that needed to be addressed.</p>
+<p>Initially, the coil started right at the base, and the close gap between the coil and base plate created a capacitor of sorts where reactance formed, giving the antenna an impedance of approximately Z = 200 - 50j. The fix for this was to raise the coil a few mm off the base plate for this capacitance to dissipate, which it did. The next step is to match this circuit to the usual 50 Ohm input. This was done using a transmission line and the quarter wavelength property, where a characteristic impedance of 100 Ohms was set. This antenna produces a higher gain figure than our Yagi by about 2 dB, or about 1.5x more directed.</p>
+<p>Next up: Building out the main idea.</p>
+</div>
+<div class="media">
+<figure>
+<img src="../img/feko-helix-current.png" alt="FEKO model of a 10-turn helical antenna above a round ground plate, colored by current: strongest, in red, at the feed near the plate, fading to blue along the upper turns" loading="lazy">
+<figcaption>Current along the 10-turn helical antenna, raised off its base plate</figcaption>
+</figure>
+</div>
+</div>
+<div class="figs">
+<figure>
+<img src="../img/feko-helix-impedance.png" alt="Impedance from 420 to 450 MHz: the real part stays between about 50 and 52 ohms, while the imaginary part rises from about -1 to 11 ohms" loading="lazy">
+<figcaption>Input impedance after matching: close to 50 Ohms from 420 to 450 MHz</figcaption>
+</figure>
+<figure>
+<img src="../img/feko-helix-farfield.png" alt="Polar far field chart of total gain at 435 MHz: one narrow lobe pointing toward 0 degrees, peaking just above 20, with very small side and back lobes" loading="lazy">
+<figcaption>Far field total gain of the helical antenna at 435 MHz (linear scale)</figcaption>
+</figure>
+</div>
+</div>
+
+</details>
 </section>
 
 </main>
